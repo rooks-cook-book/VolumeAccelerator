@@ -200,7 +200,7 @@ export default function Home() {
 
         <div className="flex flex-col sm:flex-row items-center gap-5 mb-20">
           <div className="flex flex-col items-center gap-2">
-            <RainbowButton onClick={openCal}>
+            <RainbowButton onClick={scrollToPilot}>
               Apply for our Pilot program
             </RainbowButton>
             <span className="text-xs font-bold text-teal-400 uppercase tracking-widest animate-pulse">Its free.</span>
