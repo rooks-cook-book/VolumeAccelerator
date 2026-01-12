@@ -3,16 +3,19 @@ import { RainbowButton } from "@/components/ui/rainbow-borders-button";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Button } from "@/components/ui/button";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
-import { Home as HomeIcon, FileText, CreditCard, Info } from "lucide-react";
+import { Home as HomeIcon, FileText, CreditCard, Info, X, Check } from "lucide-react";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
+import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { motion } from "framer-motion";
 
 const navItems = [
   { name: "Home", url: "#home", icon: HomeIcon },
+  { name: "Comparison", url: "#comparison", icon: BarChart },
   { name: "How It Works", url: "#how-it-works", icon: FileText },
   { name: "Pricing", url: "#", icon: CreditCard },
-  { name: "About", url: "#", icon: Info },
 ];
+
+import { BarChart3 as BarChart } from "lucide-react";
 
 const partners = [
   { alt: "Keller Williams", text: "Keller Williams" },
@@ -22,6 +25,19 @@ const partners = [
   { alt: "Berkshaw Realty", text: "Berkshaw Realty" },
   { alt: "City Edge", text: "City Edge" },
   { alt: "Arabian Estate", text: "Arabian Estate" },
+];
+
+const comparisonData = [
+  { feature: "Direct Cost", human: "$4,000–$6,000/mo (Salary + Taxes)", ai: "A fraction of a salary (No payroll tax/overhead)" },
+  { feature: "Operational ROI", human: "1x Work for 1x Pay", ai: "10x Work for 0.1x the Cost" },
+  { feature: "Speed to Lead", human: "5–60 Minutes (Leads go cold)", ai: "< 6 Seconds (While the lead is on your site)" },
+  { feature: "Lead Penetration", human: "2–3 follow-up attempts avg.", ai: "Infinite & Relentless (Until they opt-out or book)" },
+  { feature: "Production Capacity", human: "30–50 calls/day (Max capacity)", ai: "5,000+ calls/day (Total market saturation)" },
+  { feature: "Availability", human: "9–5 (Misses 60% of evening leads)", ai: "24/7/365 (Own the \"After-Hours\" market)" },
+  { feature: "Reliability", human: "Quits, gets sick, needs \"motivation\"", ai: "Zero Turnover. Permanent digital asset." },
+  { feature: "Emotional Intelligence", human: "Varies by mood and \"burnout\"", ai: "Perfect Tonality & empathy every single time." },
+  { feature: "Data Integrity", human: "Manual, messy CRM notes", ai: "Instant Deep-Sync (Full transcripts & summaries)" },
+  { feature: "Scalability", human: "2-month hiring & training lag", ai: "Instant. Deploy 100 agents in 60 seconds." },
 ];
 
 export default function Home() {
@@ -51,9 +67,9 @@ export default function Home() {
             variant="outline" 
             size="lg" 
             className="min-w-[180px] h-12 rounded-xl bg-white/10 border-white/20 hover:bg-white/20 text-white font-bold backdrop-blur-sm transition-all"
-            onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('comparison')?.scrollIntoView({ behavior: 'smooth' })}
           >
-            How it works
+            Compare ROI
           </Button>
         </div>
 
@@ -63,6 +79,48 @@ export default function Home() {
           </p>
           <LogoCloud logos={partners} className="max-w-4xl mx-auto" />
         </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section id="comparison" className="relative z-10">
+        <ContainerScroll
+          titleComponent={
+            <div className="flex flex-col gap-4">
+              <h2 className="text-4xl md:text-7xl font-black tracking-tighter text-white">
+                Human ISA vs <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400">
+                  BlackSync AI
+                </span>
+              </h2>
+              <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10">
+                Stop overpaying for human limitations. Own a permanent digital asset that never sleeps.
+              </p>
+            </div>
+          }
+        >
+          <div className="w-full h-full overflow-auto bg-zinc-900 p-4 md:p-8">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="border-b border-white/10">
+                  <th className="text-left py-4 px-2 text-white/50 font-medium uppercase tracking-wider text-sm">Feature</th>
+                  <th className="text-left py-4 px-2 text-red-400 font-bold uppercase tracking-wider text-sm">Human ISA ❌</th>
+                  <th className="text-left py-4 px-2 text-teal-400 font-bold uppercase tracking-wider text-sm">BlackSync AI ✅</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonData.map((row, i) => (
+                  <tr key={i} className="border-b border-white/5 hover:bg-white/5 transition-colors group">
+                    <td className="py-4 px-2 font-bold text-white text-sm md:text-base">{row.feature}</td>
+                    <td className="py-4 px-2 text-white/60 text-xs md:text-sm">{row.human}</td>
+                    <td className="py-4 px-2 text-white font-semibold text-xs md:text-sm bg-teal-400/5 group-hover:bg-teal-400/10 transition-colors">
+                      {row.ai}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ContainerScroll>
       </section>
 
       {/* How It Works Section */}
