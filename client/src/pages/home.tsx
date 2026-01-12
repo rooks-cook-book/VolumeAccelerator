@@ -3,13 +3,15 @@ import { RainbowButton } from "@/components/ui/rainbow-borders-button";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Button } from "@/components/ui/button";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
+import PricingCardTwo from "@/components/ui/pricing-card-triple";
 import { 
   Home as HomeIcon, FileText, CreditCard, Info, X, Check, 
   BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink, 
   Pause, Send, LayoutDashboard, UserSquare2, Phone, 
   Users, Wallet, Megaphone, Link2, Brain, Zap, 
   FileSearch, Activity, Database, CalendarCheck, LogIn,
-  MessageSquare, RefreshCcw, HardHat, ChevronDown
+  MessageSquare, RefreshCcw, HardHat, ChevronDown, User,
+  Users as UsersIcon, Briefcase
 } from "lucide-react";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
@@ -28,6 +30,7 @@ import dashboardImg from "@assets/Screen_Shot_2026-01-12_at_3.38.57_AM_176820714
 const navItems = [
   { name: "Home", url: "#home", icon: HomeIcon },
   { name: "Comparison", url: "#comparison", icon: BarChart },
+  { name: "Pricing", url: "#pricing", icon: CreditCard },
   { name: "Mission Control", url: "#platform", icon: LayoutDashboard },
   { name: "FAQ", url: "#faq", icon: Info },
   { name: "Login", url: "https://ai.blacksync.network/", icon: LogIn },
@@ -346,6 +349,77 @@ export default function Home() {
 
       {/* How It Works Section */}
       <Feature id="how-it-works" />
+
+      {/* Pricing Section */}
+      <section id="pricing" className="relative z-10 py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <Badge className="mb-4 bg-teal-400/10 text-teal-400 border-teal-400/20 text-xs">Pricing Plans</Badge>
+            <h2 className="text-4xl md:text-7xl font-black tracking-tighter mb-6">
+              Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400">Scale</span>
+            </h2>
+            <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
+              Flexible tiers designed for solo agents to enterprise brokerages.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <PricingCardTwo
+              tone="zinc"
+              icon={<User />}
+              name="Startup"
+              subtitle="Best For: Solo Agents"
+              price="Apply"
+              periodLabel="for Pilot"
+              features={[
+                { label: "2,500 Monthly Calls Included" },
+                { label: "Pick 1 Specialized AI Agent" },
+                { label: "Basic Email + Webhook Integration" },
+                { label: "Full Transcripts + Audio" },
+                { label: "Standard Outreach Campaigns" },
+                { label: "Manual Hand-off Appointments" },
+              ]}
+              cta={{ onClick: openCal, label: "Apply for Pilot" }}
+            />
+
+            <PricingCardTwo
+              tone="blue"
+              icon={<UsersIcon />}
+              name="Agency"
+              subtitle="Best For: High-Volume Growth Teams"
+              price="Apply"
+              periodLabel="for Pilot"
+              features={[
+                { label: "5,000 Monthly Calls Included" },
+                { label: "Deploy 5+ Specialized Agents" },
+                { label: "Full Native CRM Sync" },
+                { label: "Sentiment Analysis + Lead Scoring" },
+                { label: "Multi-Touch Redial Sequences" },
+                { label: "Auto-Booked to Agent Calendar" },
+              ]}
+              cta={{ onClick: openCal, label: "Apply for Pilot" }}
+            />
+
+            <PricingCardTwo
+              tone="amber"
+              icon={<Briefcase />}
+              name="Enterprise"
+              subtitle="Best For: Large Brokerages"
+              price="Let's"
+              periodLabel="Talk"
+              features={[
+                { label: "Scalable / Unlimited Calls" },
+                { label: "Custom Build Personas" },
+                { label: "Advanced API & Custom CRM Support" },
+                { label: "Multi-Language & Predictive Analytics" },
+                { label: "A/B Script Testing & Geo-Farming" },
+                { label: "Dedicated White-Glove Management" },
+              ]}
+              cta={{ onClick: openCal, label: "Let's Talk" }}
+            />
+          </div>
+        </div>
+      </section>
 
       {/* FAQ Section */}
       <section id="faq" className="relative z-10 py-32 px-6 border-t border-white/5">
