@@ -194,6 +194,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Comparison Section */}
+      <section id="comparison" className="relative z-10">
+        <ContainerScroll
+          titleComponent={
+            <div className="flex flex-col gap-4">
+              <h2 className="text-4xl md:text-7xl font-black tracking-tighter text-white">
+                Human ISA vs <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400">
+                  BlackSync AI
+                </span>
+              </h2>
+              <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10">
+                Stop overpaying for human limitations. Own a permanent digital asset that never sleeps.
+              </p>
+            </div>
+          }
+        >
+          <div className="w-full h-full overflow-auto bg-zinc-900 p-4 md:p-8">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="border-b border-white/10">
+                  <th className="text-left py-4 px-2 text-white/50 font-medium uppercase tracking-wider text-sm">Feature</th>
+                  <th className="text-left py-4 px-2 text-red-400 font-bold uppercase tracking-wider text-sm">Human ISA ❌</th>
+                  <th className="text-left py-4 px-2 text-teal-400 font-bold uppercase tracking-wider text-sm">BlackSync AI ✅</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonData.map((row, i) => (
+                  <tr key={i} className="border-b border-white/5 hover:bg-white/5 transition-colors group">
+                    <td className="py-4 px-2 font-bold text-white text-sm md:text-base">{row.feature}</td>
+                    <td className="py-4 px-2 text-white/60 text-xs md:text-sm">{row.human}</td>
+                    <td className="py-4 px-2 text-white font-semibold text-xs md:text-sm bg-teal-400/5 group-hover:bg-teal-400/10 transition-colors">
+                      {row.ai}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ContainerScroll>
+      </section>
+
       {/* AI Mission Control Section */}
       <section id="platform" className="relative z-10 py-32 px-6">
         <div className="max-w-7xl mx-auto">
@@ -270,48 +312,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Comparison Section */}
-      <section id="comparison" className="relative z-10">
-        <ContainerScroll
-          titleComponent={
-            <div className="flex flex-col gap-4">
-              <h2 className="text-4xl md:text-7xl font-black tracking-tighter text-white">
-                Human ISA vs <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400">
-                  BlackSync AI
-                </span>
-              </h2>
-              <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10">
-                Stop overpaying for human limitations. Own a permanent digital asset that never sleeps.
-              </p>
-            </div>
-          }
-        >
-          <div className="w-full h-full overflow-auto bg-zinc-900 p-4 md:p-8">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-white/10">
-                  <th className="text-left py-4 px-2 text-white/50 font-medium uppercase tracking-wider text-sm">Feature</th>
-                  <th className="text-left py-4 px-2 text-red-400 font-bold uppercase tracking-wider text-sm">Human ISA ❌</th>
-                  <th className="text-left py-4 px-2 text-teal-400 font-bold uppercase tracking-wider text-sm">BlackSync AI ✅</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonData.map((row, i) => (
-                  <tr key={i} className="border-b border-white/5 hover:bg-white/5 transition-colors group">
-                    <td className="py-4 px-2 font-bold text-white text-sm md:text-base">{row.feature}</td>
-                    <td className="py-4 px-2 text-white/60 text-xs md:text-sm">{row.human}</td>
-                    <td className="py-4 px-2 text-white font-semibold text-xs md:text-sm bg-teal-400/5 group-hover:bg-teal-400/10 transition-colors">
-                      {row.ai}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </ContainerScroll>
       </section>
 
       {/* How It Works Section */}
