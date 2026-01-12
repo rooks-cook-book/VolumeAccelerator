@@ -3,9 +3,10 @@ import { RainbowButton } from "@/components/ui/rainbow-borders-button";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Button } from "@/components/ui/button";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
-import { Home as HomeIcon, FileText, CreditCard, Info, X, Check } from "lucide-react";
+import { Home as HomeIcon, FileText, CreditCard, Info, X, Check, BarChart3 as BarChart, PhoneIncoming } from "lucide-react";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
+import { AIVoiceInput } from "@/components/ui/ai-voice-input";
 import { motion } from "framer-motion";
 
 const navItems = [
@@ -14,8 +15,6 @@ const navItems = [
   { name: "How It Works", url: "#how-it-works", icon: FileText },
   { name: "Pricing", url: "#", icon: CreditCard },
 ];
-
-import { BarChart3 as BarChart } from "lucide-react";
 
 const partners = [
   { alt: "Keller Williams", text: "Keller Williams" },
@@ -41,6 +40,10 @@ const comparisonData = [
 ];
 
 export default function Home() {
+  const openCal = () => {
+    window.open('https://cal.com/hamza-basal-v1hqkl/15min', '_blank');
+  };
+
   return (
     <div className="relative w-full bg-black text-white scroll-smooth overflow-x-hidden">
       <AnimeNavBar items={navItems} />
@@ -60,8 +63,8 @@ export default function Home() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-5 mb-20">
-          <RainbowButton>
-            Apply For Our Pilot Program
+          <RainbowButton onClick={openCal}>
+            Book a Demo
           </RainbowButton>
           <Button 
             variant="outline" 
@@ -78,6 +81,35 @@ export default function Home() {
             Trusted By teams at
           </p>
           <LogoCloud logos={partners} className="max-w-4xl mx-auto" />
+        </div>
+      </section>
+
+      {/* Live Call Section */}
+      <section className="relative z-10 py-32 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <Badge className="mb-4 bg-teal-400/10 text-teal-400 border-teal-400/20">Experience Volume</Badge>
+            <h2 className="text-4xl md:text-6xl font-black tracking-tighter mb-6">
+              Listen to a Live <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400">
+                FSBO Call
+              </span>
+            </h2>
+          </div>
+          
+          <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-zinc-900/50 backdrop-blur-xl group">
+            <iframe 
+              src="https://drive.google.com/file/d/1c_162pxBuISDLbeOFZsKj4q91FuyELDp/preview" 
+              className="w-full h-full border-0"
+              allow="autoplay"
+            />
+            <div className="absolute inset-0 pointer-events-none border border-white/10 rounded-3xl" />
+          </div>
+
+          <div className="mt-12 flex flex-col items-center">
+            <AIVoiceInput demoMode className="scale-110" />
+            <p className="text-white/40 text-sm mt-4 font-mono uppercase tracking-widest">Digital Twin Signal Processing</p>
+          </div>
         </div>
       </section>
 
@@ -136,11 +168,19 @@ export default function Home() {
         >
           <h3 className="text-2xl font-bold mb-4 text-white">Ready to start?</h3>
           <p className="text-white/60 mb-8">Join the pilot program and see appointments flow in by this time next week.</p>
-          <RainbowButton>
-            Apply For Pilot
+          <RainbowButton onClick={openCal}>
+            Book a Demo
           </RainbowButton>
         </motion.div>
       </section>
     </div>
+  );
+}
+
+function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span className={cn("px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase border", className)}>
+      {children}
+    </span>
   );
 }
