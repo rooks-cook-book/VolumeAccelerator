@@ -59,10 +59,15 @@ export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBar
             const isActive = activeTab === item.name
             const isHovered = hoveredTab === item.name
 
+            const isExternal = item.url.startsWith('http')
+            const Component = isExternal ? 'a' : Link
+
             return (
-              <Link
+              <Component
                 key={item.name}
                 href={item.url}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
                 onClick={(e) => handleClick(e as any, item.url)}
                 onMouseEnter={() => setHoveredTab(item.name)}
                 onMouseLeave={() => setHoveredTab(null)}
@@ -145,7 +150,7 @@ export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBar
                     </div>
                   </motion.div>
                 )}
-              </Link>
+              </Component>
             )
           })}
         </motion.div>
