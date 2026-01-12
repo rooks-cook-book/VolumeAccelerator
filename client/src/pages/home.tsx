@@ -3,7 +3,13 @@ import { RainbowButton } from "@/components/ui/rainbow-borders-button";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Button } from "@/components/ui/button";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
-import { Home as HomeIcon, FileText, CreditCard, Info, X, Check, BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink, Pause, Send } from "lucide-react";
+import { 
+  Home as HomeIcon, FileText, CreditCard, Info, X, Check, 
+  BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink, 
+  Pause, Send, LayoutDashboard, UserSquare2, Phone, 
+  Users, Wallet, Megaphone, Link2, Brain, Zap, 
+  FileSearch, Activity, Database, CalendarCheck, LogIn
+} from "lucide-react";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { AIVoiceInput } from "@/components/ui/ai-voice-input";
@@ -13,11 +19,14 @@ import { useState, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 
+// Import the dashboard screenshot
+import dashboardImg from "@assets/Screen_Shot_2026-01-12_at_3.38.57_AM_1768207149355.png";
+
 const navItems = [
   { name: "Home", url: "#home", icon: HomeIcon },
   { name: "Comparison", url: "#comparison", icon: BarChart },
-  { name: "How It Works", url: "#how-it-works", icon: FileText },
-  { name: "Pricing", url: "#", icon: CreditCard },
+  { name: "Mission Control", url: "#platform", icon: LayoutDashboard },
+  { name: "Login", url: "https://ai.blacksync.network/login", icon: LogIn },
 ];
 
 const partners = [
@@ -41,6 +50,24 @@ const comparisonData = [
   { feature: "Emotional Intelligence", human: "Varies by mood and \"burnout\"", ai: "Perfect Tonality & empathy every single time." },
   { feature: "Data Integrity", human: "Manual, messy CRM notes", ai: "Instant Deep-Sync (Full transcripts & summaries)" },
   { feature: "Scalability", human: "2-month hiring & training lag", ai: "Instant. Deploy 100 agents in 60 seconds." },
+];
+
+const platformFeatures = [
+  { icon: LayoutDashboard, title: "Dashboard", desc: "Real-time visibility into mission-critical metrics and call volume analytics." },
+  { icon: UserSquare2, title: "Agents", desc: "Build and train custom AI specialists for Sellers, FSBOs, and Expired listings." },
+  { icon: Phone, title: "Phone Numbers", desc: "Provision AI-powered phone lines and configure smart routing." },
+  { icon: Users, title: "Contacts", desc: "Centralized management for your lead lists and past client databases." },
+  { icon: Wallet, title: "Credits", desc: "Transparent tracking of call usage and billing." },
+  { icon: Megaphone, title: "Campaign", desc: "Deploy multi-touch sequences tailored to specific lead types." },
+  { icon: Link2, title: "Integrations", desc: "Native sync with Command, Follow Up Boss, KvCore, and Sierra Interactive." },
+];
+
+const workflowSteps = [
+  { icon: Zap, title: "Autonomous Engagement", desc: "AI agents use trained scripts to qualify leads in natural language." },
+  { icon: FileSearch, title: "Neural Transcription", desc: "Every word is captured live for 100% transparency." },
+  { icon: Brain, title: "Sentiment Intelligence", desc: "Our models score lead quality to identify high-motivation prospects." },
+  { icon: Activity, title: "CRM Direct-Injection", desc: "Pushed instantly to your CRM with audio and transcript." },
+  { icon: CalendarCheck, title: "Auto-Booking", desc: "Verified appointments synced directly to your calendar." },
 ];
 
 export default function Home() {
@@ -164,6 +191,84 @@ export default function Home() {
               )}
             </Button>
           </form>
+        </div>
+      </section>
+
+      {/* AI Mission Control Section */}
+      <section id="platform" className="relative z-10 py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <Badge className="mb-4 bg-purple-400/10 text-purple-400 border-purple-400/20 text-xs">Mission Control</Badge>
+            <h2 className="text-4xl md:text-7xl font-black tracking-tighter mb-6">
+              The BlackSync Platform: <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+                Your AI Mission Control
+              </span>
+            </h2>
+            <p className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto">
+              The central engine for AI voice operations. Build, manage, and scale AI-driven lead conversion with total granular control.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div className="space-y-12">
+              <div>
+                <h3 className="text-2xl font-bold mb-6 flex items-center gap-3 italic">
+                  <LayoutDashboard className="text-purple-400" />
+                  The Navigation Stack
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {platformFeatures.map((f, i) => (
+                    <div key={i} className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-purple-400/30 transition-all group">
+                      <f.icon className="w-5 h-5 text-purple-400 mb-3 group-hover:scale-110 transition-transform" />
+                      <h4 className="font-bold text-sm mb-1">{f.title}</h4>
+                      <p className="text-xs text-white/40 leading-relaxed">{f.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-bold mb-6 flex items-center gap-3 italic">
+                  <Zap className="text-teal-400" />
+                  Smart Call Processing
+                </h3>
+                <div className="space-y-4">
+                  {workflowSteps.map((s, i) => (
+                    <div key={i} className="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-teal-400/5 to-transparent border-l-2 border-teal-400/30">
+                      <div className="mt-1 p-2 rounded-lg bg-teal-400/10">
+                        <s.icon className="w-4 h-4 text-teal-400" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-sm">{s.title}</h4>
+                        <p className="text-xs text-white/50">{s.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="sticky top-32">
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div className="relative rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 pointer-events-none" />
+                  <img 
+                    src={dashboardImg} 
+                    alt="BlackSync AI Dashboard" 
+                    className="w-full h-auto object-cover transform group-hover:scale-[1.02] transition-transform duration-700"
+                  />
+                  <div className="absolute bottom-6 left-6 z-20">
+                    <div className="flex items-center gap-3 px-4 py-2 bg-black/50 backdrop-blur-md rounded-full border border-white/10">
+                      <div className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+                      <span className="text-xs font-bold tracking-widest uppercase">Live Intelligence</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
