@@ -498,7 +498,7 @@ export default function Home() {
                   <h3 className="text-2xl font-bold mb-2">Check your phone!</h3>
                   <p className="text-white/60">Our AI is calling you now. Prepare for the future of lead conversion.</p>
                   <Button 
-                    variant="link" 
+                    variant="ghost" 
                     className="mt-6 text-purple-400"
                     onClick={() => setPilotStatus("idle")}
                   >
