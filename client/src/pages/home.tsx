@@ -8,16 +8,19 @@ import {
   BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink, 
   Pause, Send, LayoutDashboard, UserSquare2, Phone, 
   Users, Wallet, Megaphone, Link2, Brain, Zap, 
-  FileSearch, Activity, Database, CalendarCheck, LogIn
+  FileSearch, Activity, Database, CalendarCheck, LogIn,
+  MessageSquare, RefreshCcw, HardHat, ChevronDown
 } from "lucide-react";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { AIVoiceInput } from "@/components/ui/ai-voice-input";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useState, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 
 // Import the dashboard screenshot
 import dashboardImg from "@assets/Screen_Shot_2026-01-12_at_3.38.57_AM_1768207149355.png";
@@ -26,7 +29,8 @@ const navItems = [
   { name: "Home", url: "#home", icon: HomeIcon },
   { name: "Comparison", url: "#comparison", icon: BarChart },
   { name: "Mission Control", url: "#platform", icon: LayoutDashboard },
-  { name: "Login", url: "https://ai.blacksync.network/login", icon: LogIn },
+  { name: "FAQ", url: "#faq", icon: Info },
+  { name: "Login", url: "https://ai.blacksync.network/", icon: LogIn },
 ];
 
 const partners = [
@@ -68,6 +72,14 @@ const workflowSteps = [
   { icon: Brain, title: "Sentiment Intelligence", desc: "Our models score lead quality to identify high-motivation prospects." },
   { icon: Activity, title: "CRM Direct-Injection", desc: "Pushed instantly to your CRM with audio and transcript." },
   { icon: CalendarCheck, title: "Auto-Booking", desc: "Verified appointments synced directly to your calendar." },
+];
+
+const faqs = [
+  { q: "Is this a 'white glove' service?", a: "Yes, absolutely. Our engineers handle everything from building your agents to training them on your specific scripts for FSBOs, Expireds, and Buyer ponds." },
+  { q: "How many calls can the AI make?", a: "Volume is built to scale. Our AI can dial hundreds of leads simultaneously, achieving total market saturation in minutes." },
+  { q: "What happens if a lead doesn't pick up?", a: "The AI automatically leaves a professional, personalized voicemail and adds the lead to a smart redial campaign for follow-up." },
+  { q: "How does the CRM integration work?", a: "We offer native, deep-sync integrations with Command, Follow Up Boss, KvCore, and more. Successful calls are pushed back instantly with full transcripts and audio recordings." },
+  { q: "Does it book appointments?", a: "Yes. Once a lead is qualified, the AI can check your availability and book them directly onto your calendar." },
 ];
 
 export default function Home() {
@@ -248,7 +260,7 @@ export default function Home() {
               </span>
             </h2>
             <p className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto">
-              The central engine for AI voice operations. Build, manage, and scale AI-driven lead conversion with total granular control.
+              A complete **white-glove setup**. Our engineers build and train your agents for FSBO, Expireds, Listing, and Buyer ponds.
             </p>
           </div>
 
@@ -256,8 +268,8 @@ export default function Home() {
             <div className="space-y-12">
               <div>
                 <h3 className="text-2xl font-bold mb-6 flex items-center gap-3 italic">
-                  <LayoutDashboard className="text-purple-400" />
-                  The Navigation Stack
+                  <HardHat className="text-purple-400" />
+                  White-Glove Architecture
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {platformFeatures.map((f, i) => (
@@ -276,7 +288,25 @@ export default function Home() {
                   Smart Call Processing
                 </h3>
                 <div className="space-y-4">
-                  {workflowSteps.map((s, i) => (
+                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-teal-400/5 to-transparent border-l-2 border-teal-400/30">
+                    <div className="mt-1 p-2 rounded-lg bg-teal-400/10">
+                      <PhoneIncoming className="w-4 h-4 text-teal-400" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm">Massive Dialing Scale</h4>
+                      <p className="text-xs text-white/50">Dials hundreds of leads at a time. ACHIEVE total market saturation in minutes.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-teal-400/5 to-transparent border-l-2 border-teal-400/30">
+                    <div className="mt-1 p-2 rounded-lg bg-teal-400/10">
+                      <MessageSquare className="w-4 h-4 text-teal-400" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm">Smart Voicemail & Follow-up</h4>
+                      <p className="text-xs text-white/50">Leaves personalized voicemails and automatically adds leads to redial campaigns.</p>
+                    </div>
+                  </div>
+                  {workflowSteps.slice(2).map((s, i) => (
                     <div key={i} className="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-teal-400/5 to-transparent border-l-2 border-teal-400/30">
                       <div className="mt-1 p-2 rounded-lg bg-teal-400/10">
                         <s.icon className="w-4 h-4 text-teal-400" />
@@ -317,6 +347,29 @@ export default function Home() {
       {/* How It Works Section */}
       <Feature id="how-it-works" />
 
+      {/* FAQ Section */}
+      <section id="faq" className="relative z-10 py-32 px-6 border-t border-white/5">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 bg-zinc-400/10 text-zinc-400 border-zinc-400/20 text-xs">Knowledge Base</Badge>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter">Frequently Asked Questions</h2>
+          </div>
+          
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            {faqs.map((faq, i) => (
+              <AccordionItem key={i} value={`item-${i}`} className="border border-white/10 rounded-2xl px-6 bg-white/2 overflow-hidden no-default-hover-elevate">
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <span className="text-left font-bold text-lg">{faq.q}</span>
+                </AccordionTrigger>
+                <AccordionContent className="text-white/60 pb-6 leading-relaxed">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
       {/* Footer CTA */}
       <section className="relative z-10 py-32 px-6">
         <motion.div 
@@ -333,13 +386,5 @@ export default function Home() {
         </motion.div>
       </section>
     </div>
-  );
-}
-
-function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <span className={cn("px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase border", className)}>
-      {children}
-    </span>
   );
 }
