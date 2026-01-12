@@ -8,6 +8,7 @@ import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { AIVoiceInput } from "@/components/ui/ai-voice-input";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { name: "Home", url: "#home", icon: HomeIcon },
