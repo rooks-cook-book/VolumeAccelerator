@@ -6,8 +6,8 @@ import { AnimeNavBar } from "@/components/ui/anime-navbar";
 import { Home as HomeIcon, FileText, CreditCard, Info } from "lucide-react";
 
 const navItems = [
-  { name: "Home", url: "#", icon: HomeIcon },
-  { name: "Convert", url: "#", icon: FileText },
+  { name: "Home", url: "/", icon: HomeIcon },
+  { name: "How It Works", url: "/how-it-works", icon: FileText },
   { name: "Pricing", url: "#", icon: CreditCard },
   { name: "About", url: "#", icon: Info },
 ];
