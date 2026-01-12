@@ -14,7 +14,7 @@ export const RainbowButton = ({ children, className, ...props }: RainbowButtonPr
         {children}
       </button>
       
-      <style jsx>{`
+      <style>{`
         .rainbow-border::before,
         .rainbow-border::after {
           content: '';

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Home, FileText, CreditCard, Info, LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Link, useLocation } from "wouter"
 
 interface NavItem {
   name: string
@@ -20,13 +21,15 @@ interface NavBarProps {
 export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBarProps) {
   const [mounted, setMounted] = useState(false)
   const [hoveredTab, setHoveredTab] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<string>(defaultActive)
+  const [location] = useLocation()
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
   if (!mounted) return null
+
+  const activeTab = items.find(item => item.url === location)?.name || defaultActive
 
   return (
     <div className="fixed top-5 left-0 right-0 z-[9999]">
@@ -47,13 +50,9 @@ export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBar
             const isHovered = hoveredTab === item.name
 
             return (
-              <a
+              <Link
                 key={item.name}
                 href={item.url}
-                onClick={(e) => {
-                  e.preventDefault()
-                  setActiveTab(item.name)
-                }}
                 onMouseEnter={() => setHoveredTab(item.name)}
                 onMouseLeave={() => setHoveredTab(null)}
                 className={cn(
@@ -135,7 +134,7 @@ export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBar
                     </div>
                   </motion.div>
                 )}
-              </a>
+              </Link>
             )
           })}
         </motion.div>
