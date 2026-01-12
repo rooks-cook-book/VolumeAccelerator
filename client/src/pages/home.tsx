@@ -11,8 +11,13 @@ import {
   Users, Wallet, Megaphone, Link2, Brain, Zap, 
   FileSearch, Activity, Database, CalendarCheck, LogIn,
   MessageSquare, RefreshCcw, HardHat, ChevronDown, User,
-  Users as UsersIcon, Briefcase
+  Users as UsersIcon, Briefcase, PhoneCall, Building2,
+  Users2, Landmark
 } from "lucide-react";
+import { GlowEffect } from "@/components/ui/glow-effect";
+import { TextMorph } from "@/components/ui/text-morph";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { AIVoiceInput } from "@/components/ui/ai-voice-input";
@@ -89,6 +94,54 @@ export default function Home() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "" });
+  const [pilotFormData, setPilotFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    crm: "",
+    teamSize: "",
+    leadVolume: ""
+  });
+  const [isPilotSubmitting, setIsPilotSubmitting] = useState(false);
+  const [pilotStatus, setPilotStatus] = useState<"idle" | "triggering" | "success">("idle");
+  const pilotFormRef = useRef<HTMLDivElement>(null);
+
+  const scrollToPilot = () => {
+    pilotFormRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handlePilotSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsPilotSubmitting(true);
+    setPilotStatus("triggering");
+
+    try {
+      const response = await fetch("https://connect.pabbly.com/workflow/sendwebhookdata/IjU3NjcwNTZjMDYzNjA0MzQ1MjY0NTUzYzUxMzAi_pc", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(pilotFormData),
+      });
+
+      if (response.ok) {
+        setPilotStatus("success");
+        toast({
+          title: "Application Received",
+          description: "Check your phone. Our AI is calling you now.",
+        });
+      } else {
+        throw new Error("Failed to send");
+      }
+    } catch (error) {
+      setPilotStatus("idle");
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsPilotSubmitting(false);
+    }
+  };
 
   const openCal = () => {
     window.open('https://cal.com/hamza-basal-v1hqkl/15min', '_blank');
@@ -374,12 +427,12 @@ export default function Home() {
               features={[
                 { label: "2,500 Monthly Calls Included" },
                 { label: "Pick 1 Specialized AI Agent" },
-                { label: "Basic Email + Webhook Integration" },
+                { label: "Buyer, FSBO, or Expired Specialist" },
+                { label: "Basic CRM Email Alerts" },
                 { label: "Full Transcripts + Audio" },
                 { label: "Standard Outreach Campaigns" },
-                { label: "Manual Hand-off Appointments" },
               ]}
-              cta={{ onClick: openCal, label: "Apply for Pilot" }}
+              cta={{ onClick: scrollToPilot, label: "Apply for Pilot" }}
             />
 
             <PricingCardTwo
@@ -391,13 +444,13 @@ export default function Home() {
               periodLabel="for Pilot"
               features={[
                 { label: "5,000 Monthly Calls Included" },
-                { label: "Deploy 5+ Specialized Agents" },
-                { label: "Full Native CRM Sync" },
-                { label: "Sentiment Analysis + Lead Scoring" },
-                { label: "Multi-Touch Redial Sequences" },
+                { label: "Full Agent Arsenal Deployment" },
+                { label: "Buyer, Seller, FSBO, Expired" },
+                { label: "Full Bidirectional CRM Sync" },
                 { label: "Auto-Booked to Agent Calendar" },
+                { label: "Multi-Touch Redial Sequences" },
               ]}
-              cta={{ onClick: openCal, label: "Apply for Pilot" }}
+              cta={{ onClick: scrollToPilot, label: "Apply for Pilot" }}
             />
 
             <PricingCardTwo
@@ -409,14 +462,157 @@ export default function Home() {
               periodLabel="Talk"
               features={[
                 { label: "Scalable / Unlimited Calls" },
-                { label: "Custom Build Personas" },
-                { label: "Advanced API & Custom CRM Support" },
-                { label: "Multi-Language & Predictive Analytics" },
+                { label: "Unlimited Custom Personas" },
+                { label: "Custom API & White-Glove Support" },
+                { label: "Advanced CRM Integrations" },
                 { label: "A/B Script Testing & Geo-Farming" },
-                { label: "Dedicated White-Glove Management" },
+                { label: "Dedicated Account Management" },
               ]}
-              cta={{ onClick: openCal, label: "Let's Talk" }}
+              cta={{ onClick: scrollToPilot, label: "Let's Talk" }}
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Pilot Program Application Section */}
+      <section id="apply-pilot" ref={pilotFormRef} className="relative z-10 py-32 px-6 bg-[#0D0D0D]">
+        <div className="max-w-4xl mx-auto">
+          <div className="relative group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+            <div className="relative bg-zinc-900/90 border border-white/10 p-8 md:p-12 rounded-3xl backdrop-blur-xl">
+              <div className="text-center mb-12">
+                <Badge className="mb-4 bg-purple-500/10 text-purple-400 border-purple-500/20">Pilot Access</Badge>
+                <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-4">Apply for the BlackSync Pilot Program</h2>
+                <p className="text-white/60">Our AI Onboarding Specialist will call you instantly to qualify your team.</p>
+              </div>
+
+              {pilotStatus === "success" ? (
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="text-center py-12"
+                >
+                  <div className="w-20 h-20 bg-teal-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <PhoneCall className="w-10 h-10 text-teal-400" />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">Check your phone!</h3>
+                  <p className="text-white/60">Our AI is calling you now. Prepare for the future of lead conversion.</p>
+                  <Button 
+                    variant="link" 
+                    className="mt-6 text-purple-400"
+                    onClick={() => setPilotStatus("idle")}
+                  >
+                    Resubmit form
+                  </Button>
+                </motion.div>
+              ) : (
+                <form onSubmit={handlePilotSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="pilot-name">Full Name</Label>
+                      <Input 
+                        id="pilot-name"
+                        required
+                        value={pilotFormData.name}
+                        onChange={(e) => setPilotFormData({...pilotFormData, name: e.target.value})}
+                        className="bg-black/40 border-white/10 h-12"
+                        placeholder="John Doe"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="pilot-phone">Phone Number</Label>
+                      <Input 
+                        id="pilot-phone"
+                        type="tel"
+                        required
+                        value={pilotFormData.phone}
+                        onChange={(e) => setPilotFormData({...pilotFormData, phone: e.target.value})}
+                        className="bg-black/40 border-white/10 h-12"
+                        placeholder="+1 (555) 000-0000"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="pilot-email">Work Email</Label>
+                      <Input 
+                        id="pilot-email"
+                        type="email"
+                        required
+                        value={pilotFormData.email}
+                        onChange={(e) => setPilotFormData({...pilotFormData, email: e.target.value})}
+                        className="bg-black/40 border-white/10 h-12"
+                        placeholder="john@company.com"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="pilot-crm">CRM Currently Used</Label>
+                      <Input 
+                        id="pilot-crm"
+                        required
+                        value={pilotFormData.crm}
+                        onChange={(e) => setPilotFormData({...pilotFormData, crm: e.target.value})}
+                        className="bg-black/40 border-white/10 h-12"
+                        placeholder="Follow Up Boss, KvCore, etc."
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label>Team Size</Label>
+                      <Select 
+                        onValueChange={(v) => setPilotFormData({...pilotFormData, teamSize: v})}
+                        required
+                      >
+                        <SelectTrigger className="bg-black/40 border-white/10 h-12">
+                          <SelectValue placeholder="Select team size" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1-3">1-3 agents</SelectItem>
+                          <SelectItem value="4-8">4-8 agents</SelectItem>
+                          <SelectItem value="10+">10+ agents</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Monthly Lead Volume</Label>
+                      <Select 
+                        onValueChange={(v) => setPilotFormData({...pilotFormData, leadVolume: v})}
+                        required
+                      >
+                        <SelectTrigger className="bg-black/40 border-white/10 h-12">
+                          <SelectValue placeholder="Select lead volume" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="0-100">0-100 leads</SelectItem>
+                          <SelectItem value="100-500">100-500 leads</SelectItem>
+                          <SelectItem value="500+">500+ leads</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="relative mt-10">
+                    <Button 
+                      type="submit"
+                      disabled={isPilotSubmitting}
+                      className="w-full h-14 bg-purple-600 hover:bg-purple-700 text-white font-black text-lg rounded-xl relative overflow-hidden group/btn"
+                    >
+                      {pilotStatus === "triggering" && (
+                        <GlowEffect
+                          colors={['#A855F7', '#22D3EE', '#A855F7']}
+                          mode='colorShift'
+                          blur='soft'
+                          duration={2}
+                        />
+                      )}
+                      <TextMorph className="relative z-10">
+                        {pilotStatus === "triggering" ? "Triggering AI Call..." : "Apply for Pilot Access"}
+                      </TextMorph>
+                    </Button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </section>
