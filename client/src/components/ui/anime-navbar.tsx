@@ -31,6 +31,16 @@ export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBar
 
   const activeTab = items.find(item => item.url === location)?.name || defaultActive
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
+    if (url.startsWith('#')) {
+      e.preventDefault();
+      const element = document.getElementById(url.substring(1));
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <div className="fixed top-5 left-0 right-0 z-[9999]">
       <div className="flex justify-center pt-6">
@@ -53,6 +63,7 @@ export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBar
               <Link
                 key={item.name}
                 href={item.url}
+                onClick={(e) => handleClick(e as any, item.url)}
                 onMouseEnter={() => setHoveredTab(item.name)}
                 onMouseLeave={() => setHoveredTab(null)}
                 className={cn(
