@@ -1,115 +1,142 @@
-import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
+"use client"
+
+import { useEffect, useRef } from "react"
+import * as THREE from "three"
 
 export function ShaderAnimation() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [hasError, setHasError] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null)
+  const sceneRef = useRef<{
+    camera: THREE.Camera
+    scene: THREE.Scene
+    renderer: THREE.WebGLRenderer
+    uniforms: any
+    animationId: number
+  } | null>(null)
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current) return
 
-    let renderer: THREE.WebGLRenderer;
-    let scene: THREE.Scene;
-    let camera: THREE.PerspectiveCamera;
-    let material: THREE.ShaderMaterial;
-    let mesh: THREE.Mesh;
-    let animationFrameId: number;
+    const container = containerRef.current
 
-    try {
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.z = 1;
+    // Vertex shader
+    const vertexShader = `
+      void main() {
+        gl_Position = vec4( position, 1.0 );
+      }
+    `
 
-      renderer = new THREE.WebGLRenderer({ 
-        alpha: true,
-        antialias: true,
-        failIfMajorPerformanceCaveat: false,
-        powerPreference: "high-performance"
-      });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      containerRef.current.appendChild(renderer.domElement);
+    // Fragment shader
+    const fragmentShader = `
+      #define TWO_PI 6.2831853072
+      #define PI 3.14159265359
 
-      const geometry = new THREE.PlaneGeometry(2, 2);
-      material = new THREE.ShaderMaterial({
-        uniforms: {
-          uTime: { value: 0 },
-          uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
-        },
-        vertexShader: `
-          varying vec2 vUv;
-          void main() {
-            vUv = uv;
-            gl_Position = vec4(position, 1.0);
+      precision highp float;
+      uniform vec2 resolution;
+      uniform float time;
+
+      void main(void) {
+        vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
+        float t = time*0.05;
+        float lineWidth = 0.002;
+
+        vec3 color = vec3(0.0);
+        for(int j = 0; j < 3; j++){
+          for(int i=0; i < 5; i++){
+            color[j] += lineWidth*float(i*i) / abs(fract(t - 0.01*float(j)+float(i)*0.01)*5.0 - length(uv) + mod(uv.x+uv.y, 0.2));
           }
-        `,
-        fragmentShader: `
-          uniform float uTime;
-          uniform vec2 uResolution;
-          varying vec2 vUv;
-
-          void main() {
-            vec2 uv = vUv * 2.0 - 1.0;
-            uv.x *= uResolution.x / uResolution.y;
-
-            float d = length(uv);
-            vec3 color = vec3(0.05, 0.05, 0.1);
-            
-            float wave = sin(d * 4.0 - uTime * 0.5) * 0.5 + 0.5;
-            color += vec3(0.0, 0.2, 0.3) * wave * 0.2;
-            
-            float glow = 0.02 / d;
-            color += vec3(0.2, 0.1, 0.4) * glow;
-
-            gl_FragColor = vec4(color, 1.0);
-          }
-        `,
-        transparent: true,
-      });
-
-      mesh = new THREE.Mesh(geometry, material);
-      scene.add(mesh);
-
-      const animate = (time: number) => {
-        material.uniforms.uTime.value = time * 0.001;
-        renderer.render(scene, camera);
-        animationFrameId = requestAnimationFrame(animate);
-      };
-      animate(0);
-
-      const handleResize = () => {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        renderer.setSize(width, height);
-        material.uniforms.uResolution.value.set(width, height);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-      };
-
-      window.addEventListener("resize", handleResize);
-
-      return () => {
-        window.removeEventListener("resize", handleResize);
-        cancelAnimationFrame(animationFrameId);
-        if (containerRef.current && renderer.domElement) {
-          containerRef.current.removeChild(renderer.domElement);
         }
-        geometry.dispose();
-        material.dispose();
-        renderer.dispose();
-      };
-    } catch (error) {
-      console.error("WebGL initialization failed:", error);
-      setHasError(true);
-      return () => {};
+        
+        gl_FragColor = vec4(color[0],color[1],color[2],1.0);
+      }
+    `
+
+    // Initialize Three.js scene
+    const camera = new THREE.Camera()
+    camera.position.z = 1
+
+    const scene = new THREE.Scene()
+    const geometry = new THREE.PlaneGeometry(2, 2)
+
+    const uniforms = {
+      time: { type: "f", value: 1.0 },
+      resolution: { type: "v2", value: new THREE.Vector2() },
     }
-  }, []);
 
-  if (hasError) {
-    return (
-      <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 to-black -z-10" />
-    );
-  }
+    const material = new THREE.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: vertexShader,
+      fragmentShader: fragmentShader,
+    })
 
-  return <div ref={containerRef} className="absolute inset-0 -z-10 pointer-events-none" />;
+    const mesh = new THREE.Mesh(geometry, material)
+    scene.add(mesh)
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    renderer.setPixelRatio(window.devicePixelRatio)
+
+    container.appendChild(renderer.domElement)
+
+    // Handle window resize
+    const onWindowResize = () => {
+      const width = container.clientWidth
+      const height = container.clientHeight
+      renderer.setSize(width, height)
+      uniforms.resolution.value.x = renderer.domElement.width
+      uniforms.resolution.value.y = renderer.domElement.height
+    }
+
+    // Initial resize
+    onWindowResize()
+    window.addEventListener("resize", onWindowResize, false)
+
+    // Animation loop
+    const animate = () => {
+      const animationId = requestAnimationFrame(animate)
+      uniforms.time.value += 0.05
+      renderer.render(scene, camera)
+
+      if (sceneRef.current) {
+        sceneRef.current.animationId = animationId
+      }
+    }
+
+    // Store scene references for cleanup
+    sceneRef.current = {
+      camera,
+      scene,
+      renderer,
+      uniforms,
+      animationId: 0,
+    }
+
+    // Start animation
+    animate()
+
+    // Cleanup function
+    return () => {
+      window.removeEventListener("resize", onWindowResize)
+
+      if (sceneRef.current) {
+        cancelAnimationFrame(sceneRef.current.animationId)
+
+        if (container && sceneRef.current.renderer.domElement) {
+          container.removeChild(sceneRef.current.renderer.domElement)
+        }
+
+        sceneRef.current.renderer.dispose()
+        geometry.dispose()
+        material.dispose()
+      }
+    }
+  }, [])
+
+  return (
+    <div
+      ref={containerRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{
+        overflow: "hidden",
+      }}
+    />
+  )
 }
