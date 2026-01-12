@@ -3,12 +3,13 @@ import { RainbowButton } from "@/components/ui/rainbow-borders-button";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Button } from "@/components/ui/button";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
-import { Home as HomeIcon, FileText, CreditCard, Info, X, Check, BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink } from "lucide-react";
+import { Home as HomeIcon, FileText, CreditCard, Info, X, Check, BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink, Pause } from "lucide-react";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { AIVoiceInput } from "@/components/ui/ai-voice-input";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useState, useRef } from "react";
 
 const navItems = [
   { name: "Home", url: "#home", icon: HomeIcon },
@@ -41,12 +42,22 @@ const comparisonData = [
 ];
 
 export default function Home() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   const openCal = () => {
     window.open('https://cal.com/hamza-basal-v1hqkl/15min', '_blank');
   };
 
-  const openFSBO = () => {
-    window.open('https://drive.google.com/file/d/1c_162pxBuISDLbeOFZsKj4q91FuyELDp/view?usp=sharing', '_blank');
+  const togglePlay = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
   };
 
   return (
@@ -68,16 +79,19 @@ export default function Home() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-5 mb-20">
-          <RainbowButton onClick={openCal}>
-            Talk to an Expert
-          </RainbowButton>
+          <div className="flex flex-col items-center gap-2">
+            <RainbowButton onClick={openCal}>
+              Apply for our Pilot program
+            </RainbowButton>
+            <span className="text-xs font-bold text-teal-400 uppercase tracking-widest animate-pulse">Its free.</span>
+          </div>
           <Button 
             variant="outline" 
             size="lg" 
             className="min-w-[180px] h-12 rounded-xl bg-white/10 border-white/20 hover:bg-white/20 text-white font-bold backdrop-blur-sm transition-all"
-            onClick={() => window.open('https://cal.com/hamza-basal-v1hqkl/15min', '_blank')}
+            onClick={openCal}
           >
-            Apply for our Pilot program
+            Talk to an Expert
           </Button>
         </div>
 
@@ -103,13 +117,30 @@ export default function Home() {
           </div>
           
           <div className="flex items-center gap-4">
-            <AIVoiceInput demoMode className="w-48 py-0" />
+            <AIVoiceInput demoMode={isPlaying} className="w-48 py-0" />
+            <audio 
+              ref={audioRef}
+              src="https://docs.google.com/uc?export=download&id=1c_162pxBuISDLbeOFZsKj4q91FuyELDp"
+              onEnded={() => setIsPlaying(false)}
+            />
             <Button 
-              onClick={openFSBO}
-              className="bg-teal-400 hover:bg-teal-500 text-black font-bold h-12 px-6 rounded-xl flex items-center gap-2"
+              onClick={togglePlay}
+              className={cn(
+                "font-bold h-12 px-6 rounded-xl flex items-center gap-2 transition-all",
+                isPlaying ? "bg-white text-black" : "bg-teal-400 hover:bg-teal-500 text-black"
+              )}
             >
-              <Play className="w-4 h-4 fill-current" />
-              Play Sample
+              {isPlaying ? (
+                <>
+                  <Pause className="w-4 h-4 fill-current" />
+                  Pause Sample
+                </>
+              ) : (
+                <>
+                  <Play className="w-4 h-4 fill-current" />
+                  Play Sample
+                </>
+              )}
             </Button>
           </div>
         </div>
@@ -171,7 +202,7 @@ export default function Home() {
           <h3 className="text-2xl font-bold mb-4 text-white">Ready to start?</h3>
           <p className="text-white/60 mb-8">Join the pilot program and see appointments flow in by this time next week.</p>
           <RainbowButton onClick={openCal}>
-            Talk to an Expert
+            Apply for our Pilot program
           </RainbowButton>
         </motion.div>
       </section>
