@@ -3,13 +3,15 @@ import { RainbowButton } from "@/components/ui/rainbow-borders-button";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { Button } from "@/components/ui/button";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
-import { Home as HomeIcon, FileText, CreditCard, Info, X, Check, BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink, Pause } from "lucide-react";
+import { Home as HomeIcon, FileText, CreditCard, Info, X, Check, BarChart3 as BarChart, PhoneIncoming, Play, ExternalLink, Pause, Send } from "lucide-react";
 import { Feature } from "@/components/ui/feature-section-with-bento-grid";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { AIVoiceInput } from "@/components/ui/ai-voice-input";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useState, useRef } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
 
 const navItems = [
   { name: "Home", url: "#home", icon: HomeIcon },
@@ -42,21 +44,44 @@ const comparisonData = [
 ];
 
 export default function Home() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "" });
 
   const openCal = () => {
     window.open('https://cal.com/hamza-basal-v1hqkl/15min', '_blank');
   };
 
-  const togglePlay = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("https://connect.pabbly.com/workflow/sendwebhookdata/IjU3NjcwNTZjMDYzNjA0MzQ1MjZhNTUzMDUxMzQi_pc", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Success",
+          description: "Your sample call request has been sent!",
+        });
+        setFormData({ name: "", email: "" });
       } else {
-        audioRef.current.play();
+        throw new Error("Failed to send");
       }
-      setIsPlaying(!isPlaying);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -103,46 +128,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Tiny Live Call Section */}
-      <section className="relative z-10 py-12 px-6 border-y border-white/5 bg-white/2 backdrop-blur-sm">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-6">
-            <div className="w-16 h-16 rounded-2xl bg-teal-400/10 flex items-center justify-center border border-teal-400/20">
-              <PhoneIncoming className="w-8 h-8 text-teal-400" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white">Listen to a Live FSBO call</h3>
-              <p className="text-white/40 text-sm font-mono tracking-tight uppercase">Actual Production Sample • 04:12</p>
-            </div>
-          </div>
+      {/* Get Sample Call Section */}
+      <section className="relative z-10 py-20 px-6 border-y border-white/5 bg-white/2 backdrop-blur-sm">
+        <div className="max-w-4xl mx-auto text-center">
+          <Badge className="mb-4 bg-teal-400/10 text-teal-400 border-teal-400/20">Sample Call</Badge>
+          <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-6">Get a Sample Call</h2>
+          <p className="text-white/60 mb-10 max-w-xl mx-auto">Enter your details below and we'll send a personalized sample AI call directly to your inbox.</p>
           
-          <div className="flex items-center gap-4">
-            <AIVoiceInput demoMode={isPlaying} className="w-48 py-0" />
-            <audio 
-              ref={audioRef}
-              src="https://docs.google.com/uc?export=download&id=1c_162pxBuISDLbeOFZsKj4q91FuyELDp"
-              onEnded={() => setIsPlaying(false)}
+          <form onSubmit={handleSubmit} className="flex flex-col md:flex-row items-center justify-center gap-4 max-w-2xl mx-auto">
+            <Input 
+              placeholder="Your Name"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="h-12 bg-white/5 border-white/10 rounded-xl text-white placeholder:text-white/30 focus-visible:ring-teal-400"
+            />
+            <Input 
+              type="email"
+              placeholder="Your Email"
+              required
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="h-12 bg-white/5 border-white/10 rounded-xl text-white placeholder:text-white/30 focus-visible:ring-teal-400"
             />
             <Button 
-              onClick={togglePlay}
-              className={cn(
-                "font-bold h-12 px-6 rounded-xl flex items-center gap-2 transition-all",
-                isPlaying ? "bg-white text-black" : "bg-teal-400 hover:bg-teal-500 text-black"
-              )}
+              type="submit"
+              disabled={isSubmitting}
+              className="bg-teal-400 hover:bg-teal-500 text-black font-bold h-12 px-8 rounded-xl flex items-center gap-2 transition-all w-full md:w-auto shrink-0"
             >
-              {isPlaying ? (
+              {isSubmitting ? "Sending..." : (
                 <>
-                  <Pause className="w-4 h-4 fill-current" />
-                  Pause Sample
-                </>
-              ) : (
-                <>
-                  <Play className="w-4 h-4 fill-current" />
-                  Play Sample
+                  <Send className="w-4 h-4" />
+                  Get Sample
                 </>
               )}
             </Button>
-          </div>
+          </form>
         </div>
       </section>
 
